@@ -15,7 +15,6 @@ from orchestral.tools import (
     DisplayImageTool
 )
 from orchestral.tools.hooks import DangerousCommandHook
-from aster_toolkit.knowledge.skill_check_hook import SkillCheckHook
 from orchestral.prompts import RICH_UI_SYSTEM_PROMPT
 # from orchestral.llm import Claude
 from orchestral.llm import GPT
@@ -112,7 +111,7 @@ tools = [
 
 # SkillCheckHook: ASTER tools are blocked until the agent has checked the skill files
 # (SearchKnowledgeBase first, ReadFileTool on skills/ as fallback).
-hooks = [DangerousCommandHook(), SkillCheckHook(tools)]
+hooks = [DangerousCommandHook()]
 
 # Load ASTER system prompt
 with open('aster_system_prompt.md', 'r') as f:
