@@ -34,8 +34,9 @@ ASTER can be used in three ways. Pick the one that fits your workflow:
 
 ### 1. Claude Desktop
 
-Claude has a FREE offer for scientific teams, please see more information [here](https://claude.com/programs/team-plan-for-scientists)
-To use ASTER through Claude Desktop you will first have to [download the Claude Desktop app](https://claude.com/product/claude-code?utm_source=google_brand&utm_campaign={campaign}&utm_medium=cpc&utm_content=814260840881&utm_term=claude%20desktop&targetid=kwd-2365857011988&gad_source=1&gad_campaignid=23948930353&gbraid=0AAAAAqwcL8mWHB3q7MlyAwH6E99UQwqKH&gclid=CjwKCAiA8t7YBhB2EiwAzCSaBEIWBb6hsQ51cci8VfzcvuxSK2Rmv3_RJWwoAlgAqEumXx5RsrXIxRoCPRIQAvD_BwE)
+Claude has a FREE offer for scientific teams, please see more information [here](https://claude.com/programs/team-plan-for-scientists).
+
+To use ASTER through Claude Desktop you will first have to [download the Claude Desktop app](https://claude.com/product/claude-code?utm_source=google_brand&utm_campaign={campaign}&utm_medium=cpc&utm_content=814260840881&utm_term=claude%20desktop&targetid=kwd-2365857011988&gad_source=1&gad_campaignid=23948930353&gbraid=0AAAAAqwcL8mWHB3q7MlyAwH6E99UQwqKH&gclid=CjwKCAiA8t7YBhB2EiwAzCSaBEIWBb6hsQ51cci8VfzcvuxSK2Rmv3_RJWwoAlgAqEumXx5RsrXIxRoCPRIQAvD_BwE).
 
 
 Claude Desktop launches ASTER through toolbase as a local MCP server. `tb connect` does not support Claude Desktop yet, so the server is added by hand.
@@ -67,7 +68,8 @@ which toolbase                          # e.g. /opt/anaconda3/envs/toolbase/bin/
 }
 ```
 
-`--call-timeout` raises the per-call limit from the default 60 s so that long retrievals are not killed. Check that the file is still valid JSON before restarting:
+`--call-timeout` raises the per-call limit from the default 60 s so that long retrievals are not killed. 
+Check that the file is still valid JSON before restarting:
 
 ```bash
 python3 -m json.tool ~/Library/Application\ Support/Claude/claude_desktop_config.json > /dev/null && echo VALID
