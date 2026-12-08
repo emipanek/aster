@@ -41,6 +41,10 @@ config:
       (LETHE_DIR)
     type: path
     required: false
+  - name: magrathea_directory
+    description: Root of a built MAGRATHEA checkout (contains the planet binary from `make -B`, run/mode0.cfg and tabulated/). (MAGRATHEA_DIR)
+    type: path
+    required: false
 
 bundles:
   binning_tool:
@@ -54,6 +58,9 @@ bundles:
   excalibur:
     requires: [excalibur_python, excalibur_data_dir, excalibur_esp_directory]
     deps: []
+  magrathea:
+    requires: [magrathea_directory]
+    deps: [matplotlib]
 
 
 tools:
@@ -125,4 +132,12 @@ tools:
     name: ComputeLetheLightCurve
     description: Compute a transit light curve with Excalibur's LETHE model(grid-interpolated occulted flux, 8-coefficient limb darkening).
     bundle: excalibur
+  - module: aster_toolkit.magrathea.magrathea_tools
+    name: RunMagratheaMode0
+    description: Run a MAGRATHEA Mode 0 planetary interior forward model (layer masses + boundary P/T -> radius and radial structure).
+    bundle: magrathea
+  - module: aster_toolkit.magrathea.magrathea_tools
+    name: RunMagratheaMode4
+    description: Run MAGRATHEA Mode 4, the composition finder (observed mass + radius or posterior samples -> water or gas mass fraction, with core and mantle/water held at a fixed ratio).
+    bundle: magrathea
 
